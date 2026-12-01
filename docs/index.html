@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Click Gap: compare Search Console AI clicks with all search | FRB The Marketing Guy</title>
+<meta name="description" content="Free tool: drop in your Search Console Generative AI and Performance exports to see your AI click gap, pages AI cites but nobody clicks, and what wins AI clicks. Runs in your browser.">
+<style>
+:root{--t:#AE5F42;--ink:#2B2420;--bg:#F7F3EF;--pale:#EBDDD3;--mute:#6B5F57;--ok:#3F7D5A;--warn:#B5762A;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--t)}
+.bar{height:8px;background:var(--t)}
+header,main,footer{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding-top:28px;padding-bottom:8px}
+.brand{font-weight:800;color:var(--t);font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0 8px;font-weight:800}
+.lede{font-size:18px;color:var(--mute);max-width:720px;margin:0 0 20px}
+.privacy{display:inline-block;background:var(--pale);border-radius:999px;padding:6px 14px;font-size:14px}
+.card{background:var(--card);border:2px solid var(--pale);border-radius:18px;padding:22px;margin:18px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.drop{display:block;border:2px dashed var(--t);border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:#fffaf6;transition:.15s}
+.drop.ready{border-style:solid;background:#f3f8f4;border-color:var(--ok)}
+.drop.over{background:var(--pale)}
+.drop b{display:block;font-size:18px;margin-bottom:4px}
+.drop small{color:var(--mute)}
+.drop .st{margin-top:8px;font-size:14px;font-weight:600}
+input[type=file]{display:none}
+.how{font-size:14px;color:var(--mute);margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+select,button{font:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--pale);background:#fff;color:var(--ink)}
+button.primary{background:var(--t);color:#fff;border-color:var(--t);font-weight:700;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:#fff;border:2px solid var(--pale);border-radius:16px;padding:16px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi strong{display:block;font-size:28px;font-weight:800;margin-top:2px}
+.kpi em{font-style:normal;font-size:13px;color:var(--mute)}
+.hero{background:var(--ink);color:#fff;border-radius:18px;padding:22px;margin:18px 0}
+.hero h2{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;color:#e9dfd8}
+.hero .big{font-size:clamp(36px,7vw,56px);font-weight:800;color:#F2B49B;line-height:1}
+h2{font-size:24px;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{border-radius:999px;padding:8px 14px;border:2px solid var(--pale);background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{background:var(--t);border-color:var(--t);color:#fff}
+.tab .n{opacity:.8;font-weight:500}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th{background:var(--t);color:#fff;text-align:left;padding:9px;font-weight:700;position:sticky;top:0}
+td{padding:9px;border-bottom:1px solid var(--pale);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.pg{word-break:break-all;max-width:380px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.up{background:#e3f1e8;color:var(--ok)}.down{background:#f8e6dc;color:var(--t)}
+.mini{height:8px;background:var(--pale);border-radius:6px;overflow:hidden;min-width:70px}
+.mini i{display:block;height:100%;background:var(--t)}
+.findings li{margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.note{font-size:13px;color:var(--mute)}
+.err{background:#f8e6dc;border-color:var(--t)}
+#results{display:none}
+footer{padding:30px 20px 50px;color:var(--mute);font-size:14px}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cta a{display:block;text-decoration:none;background:#fff;border:2px solid var(--pale);border-radius:16px;padding:16px;color:var(--ink)}
+.cta a b{color:var(--t)}
+.grid2 table{min-width:0}
+@media(max-width:600px){.card{padding:16px}.kpi strong{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <a class="brand" href="https://www.faryalrazabhatti.co.uk">FRB The Marketing Guy</a>
+  <h1>AI Click Gap</h1>
+  <p class="lede">See how much of your Google traffic comes from AI Overviews and AI Mode, which pages AI uses without sending the visit, and what the pages that win AI clicks have in common.</p>
+  <span class="privacy">🔒 Runs entirely in your browser. Your data is never uploaded.</span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Add your two Search Console exports</h2>
+    <p class="sub">Use the same date range for both (the last 3 months works well). Drop in the .zip Search Console gives you, or the CSVs inside it.</p>
+    <div class="steps">
+      <div>
+        <label class="drop" id="dropAi"><input type="file" id="fileAi" accept=".zip,.csv" multiple>
+          <b>Generative AI report</b><small>Performance &gt; Generative AI &gt; Export &gt; Download CSV</small>
+          <div class="st" id="stAi">Drop file or tap to choose</div></label>
+      </div>
+      <div>
+        <label class="drop" id="dropAll"><input type="file" id="fileAll" accept=".zip,.csv" multiple>
+          <b>Performance report</b><small>Performance &gt; Search results &gt; Export &gt; Download CSV</small>
+          <div class="st" id="stAll">Drop file or tap to choose</div></label>
+      </div>
+    </div>
+    <div class="row">
+      <label for="market">Your main market:</label>
+      <select id="market"><option value="">Add files to choose</option></select>
+      <button class="primary" id="run" disabled>Show my AI click gap</button>
+    </div>
+    <p class="how">Each zip includes Pages, Countries, Devices and Chart tables. The more tables you include, the more this tool can show.</p>
+    <div id="error"></div>
+  </section>
+
+  <section id="results">
+    <div class="hero" id="hero"></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <h2>What this tells you</h2>
+      <p class="sub">Plain-English findings from your data.</p>
+      <ul class="findings" id="findings"></ul>
+      <div class="row"><button class="ghost" id="copyMd">Copy findings as Markdown</button><button class="ghost" id="dlCsv">Download page table (CSV)</button><span class="note" id="copied"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>Your pages, grouped</h2>
+      <p class="sub" id="groupWhy"></p>
+      <div class="tabs" id="tabs"></div>
+      <div class="tbl" id="groupTable"></div>
+    </div>
+
+    <div class="card" id="trendCard">
+      <h2>AI share over time</h2>
+      <p class="sub">Weekly. Shows whether AI answers are becoming a bigger part of your Google traffic.</p>
+      <div class="legend"><span><i style="background:#AE5F42"></i>AI share of impressions</span><span><i style="background:#2B2420"></i>AI share of clicks</span><span><i style="background:#3F7D5A"></i>AI CTR</span></div>
+      <div id="chart"></div>
+      <p class="note" id="trendNote"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="card" id="countryCard"><h2>Countries</h2><p class="sub">AI CTR compared with each country's overall CTR.</p><div class="tbl" id="countries"></div></div>
+      <div class="card" id="deviceCard"><h2>Devices</h2><p class="sub">Do AI answers send more clicks on mobile or desktop?</p><div class="tbl" id="devices"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Every page</h2>
+      <p class="sub">Sorted by AI clicks. "CTR gap" is AI CTR minus the page's overall CTR, in percentage points.</p>
+      <div class="tbl" id="allPages"></div>
+    </div>
+
+    <div class="card">
+      <h3>Read this before you act</h3>
+      <ul class="note">
+        <li>Search Console combines AI Overviews and AI Mode, so this can't tell them apart.</li>
+        <li>AI clicks are already included in the main Performance totals, so AI share is a rough split.</li>
+        <li>There's no query-level AI data. Tables stop at 1,000 rows, and "~" or "-" values export as zero.</li>
+        <li>Google says half of sites with daily AI impressions see a higher CTR from AI features than from Search overall. Whichever half you're in, the page groups show why.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Go further</h2>
+    <div class="cta">
+      <a href="https://www.faryalrazabhatti.co.uk/post/search-console-ai-clicks"><b>Read the guide</b><br>What Search Console's AI clicks data showed on my own site.</a>
+      <a href="https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/ai-click-gap.zip"><b>Get the Claude skill</b><br>Run the same analysis in Claude, with a written report and actions.</a>
+      <a href="https://github.com/FaryalRazaBhatti/claude-seo-geo-skills"><b>All free SEO and GEO skills</b><br>Audit, Search Console, content and AI visibility skills for Claude.</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Built by <a href="https://www.faryalrazabhatti.co.uk/about">Faryal Raza Bhatti</a>, FRB The Marketing Guy. Free to use under the MIT licence. Not affiliated with Google.
+</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const state={ai:null,all:null,R:null,group:"magnets"};
+
+/* ---------- zip + csv ---------- */
+async function inflateRaw(bytes){
+  const ds=new DecompressionStream("deflate-raw");
+  const out=new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(out).arrayBuffer());
+}
+async function readZip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf),files={};
+  let e=u.length-22; while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error("That doesn't look like a zip file.");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  const td=new TextDecoder("utf-8");
+  for(let i=0;i<n;i++){
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!/\.csv$/i.test(name))continue;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+    const raw=u.subarray(ds,ds+csize);
+    const data=method===0?raw:await inflateRaw(raw);
+    files[name.split("/").pop().replace(/\.csv$/i,"").toLowerCase()]=parseCSV(td.decode(data));
+  }
+  return files;
+}
+function parseCSV(t){
+  t=t.replace(/^﻿/,"");const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+    else f+=c}
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  const h=rows.shift()||[];
+  return rows.filter(r=>r.length>1||r[0]!=="").map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),r[i]??""])));
+}
+async function loadFiles(list){
+  const tables={};
+  for(const f of list){
+    if(/\.zip$/i.test(f.name))Object.assign(tables,await readZip(await f.arrayBuffer()));
+    else if(/\.csv$/i.test(f.name)){const k=f.name.replace(/\.csv$/i,"").toLowerCase();tables[guessName(k)]=parseCSV(await f.text())}
+  }
+  return tables;
+}
+function guessName(k){for(const n of["pages","countries","devices","chart","dates","queries"])if(k.includes(n))return n;return k}
+
+/* ---------- analysis ---------- */
+const num=v=>{v=String(v??"").replace(/[,%\s]/g,"");const n=parseFloat(v);return isNaN(n)?0:n};
+const ctr=(c,i)=>i?c/i:0;
+function findTable(t,kind){
+  const names={pages:["pages"],countries:["countries"],devices:["devices"],chart:["chart","dates"]}[kind];
+  for(const n of names)if(t[n])return t[n];
+  const words={pages:/page|url/i,countries:/country/i,devices:/device/i,chart:/date/i}[kind];
+  for(const rows of Object.values(t))if(rows[0]&&words.test(Object.keys(rows[0]).join(" ")))return rows;
+  return [];
+}
+function col(rows,re){if(!rows[0])return null;const ks=Object.keys(rows[0]);return ks.find(k=>re.test(k))||ks[0]}
+function normUrl(u){u=u.trim().replace(/#.*$/,"");return (u.split("/").length>3?u.replace(/\/$/,""):u).toLowerCase()}
+function toMap(rows,kind){
+  const m=new Map();if(!rows.length)return m;
+  const k=col(rows,{pages:/page|url/i,countries:/country/i,devices:/device/i,chart:/date/i}[kind]);
+  const c=Object.keys(rows[0]).find(x=>/^clicks/i.test(x.trim())),im=Object.keys(rows[0]).find(x=>/^impressions/i.test(x.trim()));
+  for(const r of rows){let key=(r[k]||"").trim();if(!key)continue;const label=key;if(kind==="pages")key=normUrl(key);
+    const a=m.get(key)||{label,clicks:0,impr:0};a.clicks+=c?num(r[c]):0;a.impr+=im?num(r[im]):0;m.set(key,a)}
+  return m;
+}
+function analyse(aiT,allT,market){
+  const aiP=toMap(findTable(aiT,"pages"),"pages"),allP=toMap(findTable(allT,"pages"),"pages");
+  if(!aiP.size)throw new Error("I couldn't find a Pages table in the Generative AI export.");
+  if(!allP.size)throw new Error("I couldn't find a Pages table in the Performance export.");
+  const aiC=toMap(findTable(aiT,"chart"),"chart"),allC=toMap(findTable(allT,"chart"),"chart");
+  const sum=(m,f)=>[...m.values()].reduce((s,v)=>s+v[f],0);
+  const fromChart=aiC.size&&allC.size;
+  const R={fromChart,ai_clicks:sum(fromChart?aiC:aiP,"clicks"),ai_impr:sum(fromChart?aiC:aiP,"impr"),all_clicks:sum(fromChart?allC:allP,"clicks"),all_impr:sum(fromChart?allC:allP,"impr")};
+  R.ai_ctr=ctr(R.ai_clicks,R.ai_impr);R.all_ctr=ctr(R.all_clicks,R.all_impr);R.click_share=ctr(R.ai_clicks,R.all_clicks);R.impr_share=ctr(R.ai_impr,R.all_impr);R.gap=(R.ai_ctr-R.all_ctr)*100;
+  const keys=new Set([...aiP.keys(),...allP.keys()]),rows=[];
+  for(const k of keys){const a=aiP.get(k)||{},w=allP.get(k)||{};const ac=a.clicks||0,ai=a.impr||0,wc=w.clicks||0,wi=w.impr||0;
+    rows.push({page:(a.label||w.label),ai_clicks:ac,ai_impr:ai,ai_ctr:ctr(ac,ai),all_clicks:wc,all_impr:wi,all_ctr:ctr(wc,wi),
+      ai_click_share:wc?ac/wc:(ac?1:0),ai_impr_share:wi?ai/wi:(ai?1:0),gap:ai?(ctr(ac,ai)-ctr(wc,wi))*100:null})}
+  const aiRows=rows.filter(r=>r.ai_impr>0).sort((a,b)=>b.ai_impr-a.ai_impr);
+  const median=aiRows.length?aiRows[Math.floor(aiRows.length/2)].ai_impr:0,floor=Math.max(50,median);
+  R.groups={
+    magnets:aiRows.filter(r=>r.ai_clicks>=3&&r.ai_ctr>=R.ai_ctr*1.5).sort((a,b)=>b.ai_clicks-a.ai_clicks),
+    cited:aiRows.filter(r=>r.ai_impr>=floor&&r.ai_ctr<R.ai_ctr*0.5),
+    dependent:rows.filter(r=>r.all_clicks>=5&&r.ai_click_share>=0.5).sort((a,b)=>b.ai_clicks-a.ai_clicks),
+    missing:[...rows].sort((a,b)=>b.all_clicks-a.all_clicks).slice(0,25).filter(r=>r.ai_impr===0&&r.all_clicks>0).slice(0,10)
+  };
+  const byC=[...aiRows].sort((a,b)=>b.ai_clicks-a.ai_clicks),tot=byC.reduce((s,r)=>s+r.ai_clicks,0)||1;let run=0,n80=0;
+  for(const r of byC){if(run/tot>=.8)break;run+=r.ai_clicks;n80++}
+  R.conc={top:byC[0],topShare:byC[0]?byC[0].ai_clicks/tot:0,n80,inAi:aiRows.length,withClicks:aiRows.filter(r=>r.ai_clicks>0).length};
+  const dim=kind=>{const a=toMap(findTable(aiT,kind),kind),w=toMap(findTable(allT,kind),kind);
+    return [...a.entries()].map(([k,v])=>{const o=w.get(k)||{clicks:0,impr:0};return{name:v.label,ai_clicks:v.clicks,ai_impr:v.impr,ai_ctr:ctr(v.clicks,v.impr),all_clicks:o.clicks,all_ctr:ctr(o.clicks,o.impr),ai_click_share:ctr(v.clicks,o.clicks)}}).sort((x,y)=>y.ai_impr-x.ai_impr)};
+  R.countries=dim("countries");R.devices=dim("devices");
+  R.market=market?R.countries.find(c=>c.name.toLowerCase()===market.toLowerCase())||{name:market,missing:true}:null;
+  R.trend=[];
+  if(fromChart){const wk=new Map();
+    for(const [k,v] of allC){const d=new Date(v.label.slice(0,10)+"T00:00:00Z");if(isNaN(d))continue;const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);const key=d.toISOString().slice(0,10);
+      const w=wk.get(key)||[0,0,0,0];w[2]+=v.clicks;w[3]+=v.impr;const a=aiC.get(k);if(a){w[0]+=a.clicks;w[1]+=a.impr}wk.set(key,w)}
+    R.trend=[...wk.entries()].sort().map(([week,[ac,ai,wc,wi]])=>({week,ai_clicks:ac,ai_impr:ai,click_share:ctr(ac,wc),impr_share:ctr(ai,wi),ai_ctr:ctr(ac,ai)}));
+    if(R.trend.length>2)R.trend=R.trend.slice(1,-1); // drop partial first/last weeks
+  }
+  R.pages=rows.sort((a,b)=>b.ai_clicks-a.ai_clicks||b.ai_impr-a.ai_impr);
+  return R;
+}
+
+/* ---------- render ---------- */
+const pct=(x,d=1)=>(x*100).toFixed(d)+"%",fmt=n=>Math.round(n).toLocaleString("en-GB");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short=u=>{try{const x=new URL(u);return x.pathname==="/"?x.hostname:x.pathname}catch(e){return u}};
+const GROUPS={
+  magnets:["AI click magnets","AI CTR at least 1.5x your site's AI CTR. These pages offer something an AI answer can't hand over. Find the pattern and repeat it."],
+  cited:["Cited, not clicked","Plenty of AI impressions but AI CTR under half your average. AI uses these pages without sending the visit. Add a reason to click: first-hand evidence, a tool, a checklist."],
+  dependent:["AI-dependent","Half or more of these pages' clicks come from AI answers. Changes to AI Overviews or AI Mode will hit them first."],
+  missing:["Strong in search, missing from AI","Top pages by clicks with no AI impressions. Check they're indexed and snippet-eligible, and genuinely the best answer. Don't rewrite them 'for AI'."]
+};
+function trendText(t){if(t.length<4)return"";const h=Math.floor(t.length/2),s=(a,f)=>a.reduce((x,y)=>x+y[f],0);
+  const a=s(t.slice(0,h),"ai_impr"),b=s(t.slice(h),"ai_impr"),ac=s(t.slice(0,h),"ai_clicks"),bc=s(t.slice(h),"ai_clicks");
+  const ch=(x,y)=>x===0?(y>0?"new":"flat"):((y-x)/x*100>=0?"+":"")+Math.round((y-x)/x*100)+"%";
+  return {imp:ch(a,b),clk:ch(ac,bc),text:`Second half of the period vs first half: AI impressions ${ch(a,b)}, AI clicks ${ch(ac,bc)}.`}}
+function findings(R){
+  const F=[],g=R.gap;
+  F.push(`AI Overviews and AI Mode brought <b>${pct(R.click_share)}</b> of your Google clicks and <b>${pct(R.impr_share)}</b> of your impressions.`);
+  F.push(g>0.2?`Your AI CTR (${pct(R.ai_ctr)}) is <b>${g.toFixed(1)} points higher</b> than your overall CTR (${pct(R.all_ctr)}). People who see you in AI answers are more likely to click than average.`
+    :g<-0.2?`Your AI CTR (${pct(R.ai_ctr)}) is <b>${Math.abs(g).toFixed(1)} points lower</b> than your overall CTR (${pct(R.all_ctr)}). AI answers are using your content more often than they send visits.`
+    :`Your AI CTR (${pct(R.ai_ctr)}) is about the same as your overall CTR (${pct(R.all_ctr)}).`);
+  if(R.conc.top&&R.conc.topShare>=.5)F.push(`<b>One page earned ${pct(R.conc.topShare,0)} of your AI clicks</b>: ${esc(short(R.conc.top.page))}. That's a lesson in what works, and a risk if it drops.`);
+  else if(R.conc.top)F.push(`${R.conc.n80} page${R.conc.n80===1?"":"s"} delivered 80% of your AI clicks, out of ${R.conc.inAi} that appeared in AI answers.`);
+  if(R.groups.magnets.length)F.push(`<b>${R.groups.magnets.length} page${R.groups.magnets.length>1?"s win":" wins"} AI clicks well above average.</b> Look at what ${R.groups.magnets.length>1?"they offer":"it offers"} that an answer can't give, like a download, tool, template or original data.`);
+  if(R.groups.cited.length){const top=R.groups.cited[0];F.push(`<b>${R.groups.cited.length} page${R.groups.cited.length>1?"s are":" is"} cited but rarely clicked.</b> The biggest is ${esc(short(top.page))}: ${fmt(top.ai_impr)} AI impressions, ${fmt(top.ai_clicks)} clicks (${pct(top.ai_ctr)}).`)}
+  if(R.groups.dependent.length)F.push(`${R.groups.dependent.length} page${R.groups.dependent.length>1?"s get":" gets"} half or more of ${R.groups.dependent.length>1?"their":"its"} clicks from AI. Keep an eye on ${R.groups.dependent.length>1?"them":"it"}.`);
+  if(R.groups.missing.length)F.push(`${R.groups.missing.length} of your top pages by clicks didn't appear in AI answers at all.`);
+  if(R.market){if(R.market.missing)F.push(`No AI impressions were recorded for <b>${esc(R.market.name)}</b>.`);
+    else F.push(`In <b>${esc(R.market.name)}</b>, AI CTR is ${pct(R.market.ai_ctr)}, ${R.market.ai_ctr<R.ai_ctr?"below":"above"} your site-wide AI CTR of ${pct(R.ai_ctr)}.`)}
+  if(R.devices.length>1){const d=[...R.devices].sort((a,b)=>b.ai_ctr-a.ai_ctr);if(d[0].ai_ctr-d[d.length-1].ai_ctr>=0.002)F.push(`AI answers convert best on <b>${esc(d[0].name.toLowerCase())}</b> (${pct(d[0].ai_ctr)} AI CTR vs ${pct(d[d.length-1].ai_ctr)} on ${esc(d[d.length-1].name.toLowerCase())}).`)}
+  const t=trendText(R.trend);if(t)F.push(`Over the period, AI impressions changed ${t.imp} and AI clicks ${t.clk} (second half vs first half).`);
+  return F;
+}
+function table(rows,cols){
+  if(!rows.length)return '<p class="note">Nothing in this group for your data.</p>';
+  return `<table><thead><tr>${cols.map(c=>`<th class="${c[2]||""}">${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c[2]||""}">${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+const PAGECOLS=[
+  ["Page",r=>`<a href="${esc(r.page)}" target="_blank" rel="noopener">${esc(short(r.page))}</a>`,"pg"],
+  ["AI impr.",r=>fmt(r.ai_impr),"num"],["AI clicks",r=>fmt(r.ai_clicks),"num"],["AI CTR",r=>pct(r.ai_ctr),"num"],
+  ["All clicks",r=>fmt(r.all_clicks),"num"],["Overall CTR",r=>pct(r.all_ctr),"num"],
+  ["CTR gap",r=>r.gap===null?"n/a":`<span class="pill ${r.gap>=0?"up":"down"}">${r.gap>=0?"+":""}${r.gap.toFixed(1)}</span>`,"num"],
+  ["AI share of clicks",r=>`<div class="mini"><i style="width:${Math.min(100,r.ai_click_share*100)}%"></i></div><small>${pct(r.ai_click_share,0)}</small>`]
+];
+function chart(t){
+  if(t.length<2)return"";
+  const W=900,H=300,P={l:48,r:48,t:16,b:36},maxS=Math.max(.01,...t.map(x=>Math.max(x.impr_share,x.click_share))),maxC=Math.max(.005,...t.map(x=>x.ai_ctr));
+  const X=i=>P.l+i*(W-P.l-P.r)/(t.length-1),Y=(v,m)=>H-P.b-v/m*(H-P.t-P.b);
+  const line=(f,m,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${t.map((x,i)=>X(i).toFixed(1)+","+Y(x[f],m).toFixed(1)).join(" ")}"/>`;
+  let g="";for(let k=0;k<=4;k++){const y=P.t+k*(H-P.t-P.b)/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="#EBDDD3"/><text x="${P.l-6}" y="${y+4}" font-size="12" text-anchor="end" fill="#6B5F57">${(maxS*(1-k/4)*100).toFixed(0)}%</text><text x="${W-P.r+6}" y="${y+4}" font-size="12" fill="#3F7D5A">${(maxC*(1-k/4)*100).toFixed(1)}%</text>`}
+  const step=Math.ceil(t.length/6);let lab="";t.forEach((x,i)=>{if(i%step===0)lab+=`<text x="${X(i)}" y="${H-10}" font-size="12" text-anchor="middle" fill="#6B5F57">${new Date(x.week).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly AI share of impressions and clicks">${g}${lab}${line("impr_share",maxS,"#AE5F42",4)}${line("click_share",maxS,"#2B2420",3)}${line("ai_ctr",maxC,"#3F7D5A",2)}</svg>`;
+}
+function render(R){
+  const g=R.gap;
+  $("hero").innerHTML=`<h2>Your AI click gap</h2><div class="big">${g>=0?"+":""}${g.toFixed(1)} pts</div><p>AI CTR ${pct(R.ai_ctr)} vs ${pct(R.all_ctr)} across all Google web search${R.fromChart?"":" (totals from the Pages tables, as no Chart table was found)"}.</p>`;
+  $("kpis").innerHTML=[["AI clicks",fmt(R.ai_clicks),pct(R.click_share)+" of all clicks"],["AI impressions",fmt(R.ai_impr),pct(R.impr_share)+" of all impressions"],["AI CTR",pct(R.ai_ctr),"overall "+pct(R.all_ctr)],["Pages in AI answers",fmt(R.conc.inAi),fmt(R.conc.withClicks)+" with AI clicks"],["Pages for 80% of AI clicks",fmt(R.conc.n80),R.conc.top?pct(R.conc.topShare,0)+" from the top page":""]]
+    .map(k=>`<div class="kpi"><span>${k[0]}</span><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join("");
+  $("findings").innerHTML=findings(R).map(f=>`<li>${f}</li>`).join("");
+  $("tabs").innerHTML=Object.entries(GROUPS).map(([k,[n]])=>`<button class="tab${k===state.group?" on":""}" data-g="${k}">${n} <span class="n">(${R.groups[k].length})</span></button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.group=b.dataset.g;render(state.R)});
+  $("groupWhy").textContent=GROUPS[state.group][1];
+  $("groupTable").innerHTML=table(R.groups[state.group].slice(0,25),PAGECOLS);
+  $("trendCard").style.display=R.trend.length>1?"":"none";$("chart").innerHTML=chart(R.trend);const tt=trendText(R.trend);$("trendNote").textContent=tt?tt.text:"";
+  $("countryCard").style.display=R.countries.length?"":"none";
+  $("countries").innerHTML=table(R.countries.slice(0,15),[["Country",r=>esc(r.name)+(R.market&&r.name===R.market.name?' <span class="pill up">your market</span>':"")],["AI impr.",r=>fmt(r.ai_impr),"num"],["AI clicks",r=>fmt(r.ai_clicks),"num"],["AI CTR",r=>pct(r.ai_ctr),"num"],["Overall CTR",r=>pct(r.all_ctr),"num"]]);
+  $("deviceCard").style.display=R.devices.length?"":"none";
+  $("devices").innerHTML=table(R.devices,[["Device",r=>esc(r.name)],["AI clicks",r=>fmt(r.ai_clicks),"num"],["AI CTR",r=>pct(r.ai_ctr),"num"],["Overall CTR",r=>pct(r.all_ctr),"num"],["AI share of clicks",r=>pct(r.ai_click_share),"num"]]);
+  $("allPages").innerHTML=table(R.pages.slice(0,200),PAGECOLS);
+  $("results").style.display="block";
+}
+function markdown(R){
+  const strip=s=>s.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"');
+  let m=`# My AI click gap\n\nAI CTR ${pct(R.ai_ctr)} vs ${pct(R.all_ctr)} overall (${R.gap>=0?"+":""}${R.gap.toFixed(1)} pts). AI share: ${pct(R.click_share)} of clicks, ${pct(R.impr_share)} of impressions.\n\n## Findings\n\n`;
+  m+=findings(R).map(f=>"- "+strip(f)).join("\n")+"\n";
+  for(const [k,[n]] of Object.entries(GROUPS)){const rows=R.groups[k].slice(0,8);if(!rows.length)continue;
+    m+=`\n## ${n}\n\n| Page | AI impr. | AI clicks | AI CTR | All clicks |\n|---|---|---|---|---|\n`+rows.map(r=>`| ${r.page} | ${fmt(r.ai_impr)} | ${fmt(r.ai_clicks)} | ${pct(r.ai_ctr)} | ${fmt(r.all_clicks)} |`).join("\n")+"\n"}
+  return m+"\nMade with AI Click Gap by Faryal Raza Bhatti: https://www.faryalrazabhatti.co.uk\n";
+}
+function csv(R){const cols=["page","ai_impr","ai_clicks","ai_ctr","all_impr","all_clicks","all_ctr","ai_impr_share","ai_click_share","gap"];
+  return cols.join(",")+"\n"+R.pages.map(r=>cols.map(c=>{const v=r[c];return typeof v==="number"?+v.toFixed(4):`"${String(v??"").replace(/"/g,'""')}"`}).join(",")).join("\n")}
+
+/* ---------- wiring ---------- */
+function showErr(msg){$("error").innerHTML=msg?`<div class="card err">${esc(msg)}</div>`:""}
+function fillMarkets(){
+  const t=state.all||state.ai;if(!t)return;const rows=findTable(t,"countries");const k=col(rows,/country/i);
+  const names=[...new Set(rows.map(r=>(r[k]||"").trim()).filter(Boolean))];
+  if(!names.length){$("market").innerHTML='<option value="">No Countries table</option>';return}
+  const pick=names.includes("United Kingdom")?"United Kingdom":names[0];
+  $("market").innerHTML=names.map(n=>`<option${n===pick?" selected":""}>${esc(n)}</option>`).join("");
+}
+function hook(which){
+  const drop=$(which==="ai"?"dropAi":"dropAll"),input=$(which==="ai"?"fileAi":"fileAll"),st=$(which==="ai"?"stAi":"stAll");
+  const take=async files=>{showErr("");try{
+      if(!files.length)return;st.textContent="Reading…";const t=await loadFiles(files);
+      const found=["pages","countries","devices","chart"].filter(k=>findTable(t,k).length);
+      if(!found.includes("pages"))throw new Error("No Pages table found. Export the report as CSV and add the .zip, or include Pages.csv.");
+      state[which]=t;st.textContent="✓ "+found.join(", ");drop.classList.add("ready");fillMarkets();$("run").disabled=!(state.ai&&state.all);
+    }catch(e){st.textContent="Drop file or tap to choose";drop.classList.remove("ready");state[which]=null;$("run").disabled=true;showErr(e.message)}};
+  input.onchange=()=>take([...input.files]);
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+  drop.addEventListener("drop",e=>take([...e.dataTransfer.files]));
+}
+hook("ai");hook("all");
+$("run").onclick=()=>{showErr("");try{state.R=analyse(state.ai,state.all,$("market").value);state.group="magnets";render(state.R);$("results").scrollIntoView({behavior:"smooth"})}catch(e){showErr(e.message)}};
+$("copyMd").onclick=async()=>{try{await navigator.clipboard.writeText(markdown(state.R));$("copied").textContent="Copied."}catch(e){$("copied").textContent="Couldn't copy; your browser blocked it."}};
+$("dlCsv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv(state.R)],{type:"text/csv"}));a.download="ai-click-gap-pages.csv";a.click()};
+if(typeof DecompressionStream==="undefined")showErr("Your browser can't open zip files here. Unzip the export and add the CSVs instead, or update your browser.");
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Google guidance these skills follow
 
-Checked: 14 November 2026. Google changes things often, so check the official pages below before relying on this, and update the date when you do.
+Checked: 1 December 2026. Google changes things often, so check the official pages below before relying on this, and update the date when you do.
 
 Every skill in this repo follows this file. If a skill's advice ever conflicts with it, this file wins.
 
@@ -51,7 +51,7 @@ Don't change a page's date unless the content has meaningfully changed. Faking f
 ## Measuring
 
 - **Search Console Performance report:** clicks, impressions, CTR and position. AI Overviews and AI Mode traffic is included in the Web search type.
-- **Generative AI performance report:** impressions only, from AI Overviews and AI Mode, by page, country, device and date. No queries and no clicks. Exports replace "~" and "-" with zeros, and tables stop at 1,000 rows.
+- **Generative AI performance report:** impressions, clicks and CTR from AI Overviews and AI Mode combined (clicks and CTR added on 1 December 2026), by page, country, device and date. No individual queries: Google is rolling out AI query groups and AI impression share in Search Console Insights instead. AI Overviews and AI Mode can't be separated. Exports replace "~" and "-" with zeros, and tables stop at 1,000 rows.
 - **Third-party tools can't see inside Google's ranking or AI systems.** Treat their scores as estimates.
 
 ## Core updates
@@ -70,4 +70,5 @@ Don't change a page's date unless the content has meaningfully changed. Faking f
 - Core updates: https://developers.google.com/search/docs/appearance/core-updates
 - Structured data search gallery: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
 - Generative AI performance report: https://support.google.com/webmasters/answer/16984139
+- AI clicks, CTR and query groups announcement (1 December 2026): https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
 - Search Status Dashboard: https://status.search.google.com/

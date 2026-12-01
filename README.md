@@ -11,6 +11,7 @@ Use any skill on its own, or install the full set and run the whole website thro
 | `seo-geo-system` | Runs the full workflow across a website and ends with one prioritised action plan |
 | `seo-audit` | Turns a crawl or audit export, plus spot checks of key pages, into the top 10 fixes ranked by impact and effort |
 | `search-console-analysis` | Finds quick wins, falling pages, CTR problems and cannibalisation in Search Console exports, reads the Generative AI report, and checks core update impact |
+| `ai-click-gap` | Compares the Generative AI report (AI Overviews and AI Mode clicks and CTR) with the Performance report: AI click gap, pages cited but not clicked, AI click magnets, countries, devices and trend |
 | `competitor-analysis` | Maps what competitors cover, finds thin and open topics, and decides what to own, update or skip |
 | `geo-visibility` | Checks what ChatGPT, Gemini, Perplexity, Google AI features and others say about a brand, compared with competitors, and diagnoses why |
 | `content-planner` | Turns topics, queries and keyword data into a plan where every piece has real demand and something original to say |
@@ -41,13 +42,27 @@ seo-workspace/
 Each skill checks the workspace for other skills' outputs and builds on them. `seo-geo-system` runs them in order:
 
 1. **Fix:** `seo-audit`
-2. **Measure:** `search-console-analysis`
+2. **Measure:** `search-console-analysis` and `ai-click-gap`
 3. **Compare:** `competitor-analysis` and `geo-visibility`
 4. **Plan:** `content-planner`
 5. **Improve and write:** `content-refresh` and `content-writer`
 6. **Publish properly:** `internal-linking` and `structured-data`
 
 Then, each month, it reruns the measurement skills and updates the plan.
+
+## Free tool: AI Click Gap
+
+Prefer not to use Claude? **[AI Click Gap](https://faryalrazabhatti.github.io/claude-seo-geo-skills/)** runs the same comparison in your browser. Drop in your two Search Console exports (the .zip files, no unzipping needed) and it shows:
+
+- your **AI click gap**: AI CTR against your overall CTR
+- **AI share** of your clicks and impressions
+- **AI click magnets**: pages AI sends well above average clicks to
+- **Cited, not clicked**: pages AI uses without sending the visit
+- **AI-dependent** pages, and top pages **missing from AI**
+- how concentrated your AI clicks are, plus countries (with your main market highlighted), devices and a weekly trend
+- findings you can copy as Markdown, and the full page table as CSV
+
+Nothing is uploaded: the files are read in your browser. The tool's code is in `docs/index.html`.
 
 ## Built on Google's guidance
 
@@ -77,6 +92,7 @@ Download the skills you want, or clone this repo.
 - [seo-geo-system.zip](https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/seo-geo-system.zip)
 - [seo-audit.zip](https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/seo-audit.zip)
 - [search-console-analysis.zip](https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/search-console-analysis.zip)
+- [ai-click-gap.zip](https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/ai-click-gap.zip)
 - [competitor-analysis.zip](https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/competitor-analysis.zip)
 - [geo-visibility.zip](https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/geo-visibility.zip)
 - [content-planner.zip](https://github.com/FaryalRazaBhatti/claude-seo-geo-skills/raw/main/dist/content-planner.zip)
