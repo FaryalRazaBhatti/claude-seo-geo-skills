@@ -22,6 +22,7 @@ It works best with all the skills in this set installed. If some are missing, it
 |---|---|---|---|
 | Fix | `seo-audit` | Crawl or audit export, Search Console | `seo-audit/` |
 | Measure | `search-console-analysis` | Search Console exports | `search-console-analysis/` |
+| Measure AI clicks | `ai-click-gap` | Generative AI and Performance report exports | `ai-click-gap/` |
 | Compare | `competitor-analysis` | Site profile, competitor sitemaps | `competitor-analysis/` |
 | Measure AI | `geo-visibility` | Site profile, AI tool answers | `geo-visibility/` |
 | Plan | `content-planner` | Outputs of the four above | `content-planner/` |
@@ -48,6 +49,7 @@ Run these in order. Each can use the previous ones' outputs:
 
 1. `seo-audit`: anything blocking indexing or posing a spam risk comes first. If there's a serious problem (manual action, site-wide noindex), stop and fix that before going further.
 2. `search-console-analysis`: what's working, what's falling, what's close to page one, and how the site shows in Google's AI features.
+   Then `ai-click-gap`, if both exports are available: how much traffic AI Overviews and AI Mode send, and which pages AI cites without sending the visit.
 3. `competitor-analysis`: which topics to own, update or skip.
 4. `geo-visibility`: what AI tools say about the brand, and which sources they rely on.
 

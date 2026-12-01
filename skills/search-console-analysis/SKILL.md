@@ -19,7 +19,7 @@ This skill works on its own, or as part of the full set (see `seo-geo-system`).
 ## What this skill can and can't do
 
 - **Can:** analyse the exports the user provides, run calculations on them, and explain what changed and what to do.
-- **Can't:** log in to Search Console unless a connector or browser access is available, or see data the exports don't contain. The Generative AI report shows impressions only: no queries and no clicks.
+- **Can't:** log in to Search Console unless a connector or browser access is available, or see data the exports don't contain. The Generative AI report shows impressions, clicks and CTR from AI Overviews and AI Mode combined, but no individual queries.
 
 ## Before you start
 
@@ -52,7 +52,9 @@ Run these on the Queries and Pages exports. Show the numbers, not just the concl
 3. **Pages with strong organic impressions but few AI impressions.** These are candidates to review for unique value and clarity. Don't recommend chunking, rewriting for AI or special markup; Google says these aren't needed.
 4. **Trend over time** for the site and the top pages.
 
-Be clear about what this can't show: which queries triggered the AI feature, and whether anyone clicked from it. Clicks from AI features are counted inside the normal Performance report and can't be separated.
+5. **AI clicks and CTR:** since 1 December 2026 the report includes clicks and CTR. Compare AI CTR with the site's overall CTR, and flag pages with high AI impressions but low AI CTR. For the full page-by-page comparison, use `ai-click-gap`.
+
+Be clear about what this can't show: which individual queries triggered the AI feature, or AI Overviews and AI Mode separately. AI clicks are also included in the normal Performance totals.
 
 ## Step 4: Core update check (only if asked, or if a drop lines up with one)
 
